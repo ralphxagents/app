@@ -5,11 +5,11 @@ type Feed={block?:Block,status:string}
 const Reader=createContext<{feed:Feed,authorize:(expiry:number)=>void}>({feed:{status:'Access required'},authorize:()=>{}})
 export const useReader=()=>useContext(Reader)
 const endpoint='https://rpc.xlayer.tech'
-function quantity(x:unknown){
+export function quantity(x:unknown){
  if(typeof x!=='string'||!/^0x[0-9a-f]+$/i.test(x)||!Number.isSafeInteger(Number(x)))throw Error()
  return Number(x)
 }
-async function rpc(method:string,params:unknown[],signal:AbortSignal){
+export async function rpc(method:string,params:unknown[],signal:AbortSignal){
  const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',method,params,id:1}),signal,credentials:'omit',referrerPolicy:'no-referrer'})
  if(!r.ok)throw Error()
  const data=await r.json()

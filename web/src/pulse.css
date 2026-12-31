@@ -1,0 +1,35 @@
+.pulse{padding:clamp(18px,3.4vw,60px);border-radius:28px;background:#25321e;color:#fff6e5;font:13px/1.5 ui-monospace,monospace;min-width:0}
+.pulse *{box-sizing:border-box}
+.prow,.pstatus{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pulse button{cursor:pointer;color:inherit;background:none;font:inherit}
+.pstatus,.pmetrics>div{text-transform:uppercase;letter-spacing:.08em}
+.pulse .pstatus i,.pstream i{width:10px;height:10px;border-radius:50%;background:#969e87;display:inline-block}
+.pulse .pstatus .lit{background:#dcf69b;animation:beacon 2s infinite}
+@keyframes beacon{50%{box-shadow:0 0 0 7px #dcf69b23}}
+.pmetrics{display:grid;grid-template-columns:1.6fr 1fr 1fr .75fr;gap:22px;margin:34px 0 44px;color:#c3cdb2;font-size:12px}
+.pmetrics strong{display:flex;overflow:hidden;color:#fff6e5;font:500 clamp(30px,4.4vw,84px)/1.22 var(--sb-display,Arial),sans-serif;letter-spacing:-.04em;text-transform:none;font-variant-numeric:tabular-nums;margin-top:8px}
+.pmetrics span{display:block;animation:roll-in .54s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes roll-in{from{transform:translateY(105%);opacity:.1}}
+.pbody{display:grid;grid-template-columns:1.9fr 1fr;gap:4vw}
+.pbody>div{min-width:0}
+.pulse small{color:#bbc6ab;font-size:11px}
+.pplot .prow div button{padding:6px 12px;border:1px solid #75806b;border-radius:30px;margin-right:4px}
+.pplot .prow div button[aria-pressed=true]{background:#fff6e5;color:#25321e}
+.pbars{height:158px;display:flex;align-items:end;gap:clamp(3px,.6vw,12px);background:repeating-linear-gradient(0deg,#ffffff25 0 1px,transparent 1px 39px);margin:14px 0}
+.pulse .pbars button{flex:1;background:#859678;border-radius:5px 5px 0 0;transition:height .7s ease,background .3s;transform-origin:bottom;animation:rise .75s ease-out}
+.pulse .pbars button[aria-pressed=true]{background:#d5eea5}
+@keyframes rise{from{transform:scaleY(.01)}}
+.phashes .prow{height:34px}
+.pstream{overflow:hidden;margin-top:14px}
+.pstream div{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #ffffff26;animation:roll-in .6s backwards}
+.pstream i{height:7px;width:14px;border-radius:9px;background:#b4c99c}
+@media(max-width:760px){.pmetrics{grid-template-columns:1.55fr 1fr;font-size:10px;gap:18px 8px;margin:26px 0}.pbody{grid-template-columns:100%;gap:20px}.pulse{font-size:11px}.pulse small{font-size:10px}.pplot .prow div button{padding:6px 9px}.phashes .pstream div:nth-child(n+4){display:none}.pbars{height:119px}}
+@media(prefers-reduced-motion:reduce){.pulse *{animation:none!important;transition:none!important}}
+.rx-products{display:grid;gap:28px;min-width:0}.sb-root .desk-link{background:#303b25;color:#fff6e5;border-radius:42px;padding:14px 22px}.sb-root .sb-work{gap:clamp(56px,6vw,96px);padding-top:clamp(40px,5vw,80px)}
+.rx-dial,.rx-fingerprint{display:flex;justify-content:space-between;align-items:center}
+.rx-dial strong{display:block;font:500 clamp(42px,5vw,78px)/1.1 var(--sb-display);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.rx-clock{width:76px;height:76px;display:grid;place-items:center;border-radius:50%}
+.rx-clock i{width:66px;height:66px;border-radius:50%;background:linear-gradient(#d5eea5,#d5eea5) center 9px/2px 26px no-repeat #303b25}
+.rx-fingerprint{height:80px;overflow:hidden}
+.rx-fingerprint i{background:#d5eea5;border-radius:12px;width:1.1%;animation:ds 1.9s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.rx-fingerprint i{animation:none}}

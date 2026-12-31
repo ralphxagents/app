@@ -1,3 +1,4 @@
+import {Pulse} from "../../Pulse"
 import {HeightTape} from "../../Live"
 "use client"
 
@@ -561,7 +562,7 @@ export default function SwitchboardFolioTemplate({
             {name}
           </a>
           <nav className="sb-nav sb-in" aria-label="Sections" data-quiet style={{ "--d": "0.2s" } as React.CSSProperties}>
-            <a href="#work">Try it</a>
+            <a href="/app/">Open app</a>
             <a href="#process">Coming soon</a>
             <a href={social}>X</a>
           </nav>
@@ -590,17 +591,18 @@ export default function SwitchboardFolioTemplate({
       <main className="sb-page">
         <Story />
         <section className="sb-work" id="work" aria-label="Products">
+          <div className="rx-products"><div className="rx-row"><h2 className="sb-h2">Network pulse</h2><a className="desk-link" href="/app/">Build a wallet agent</a></div><Pulse/></div>
           <article className="sb-project" data-sb-reveal>
             <div className="sb-ptext">
-              <h2 className="sb-h2">Set a time limit.</h2>
-              <p className="sb-body">Register Block Reader, choose a duration and grant access. The latest block refreshes every three seconds.</p>
+              <h2 className="sb-h2">AI Block Reader</h2>
+              <p className="sb-body">Give the agent temporary access, then ask for a summary of the latest X Layer block.</p>
               <p className="sb-meta sb-credit">01 / Local alpha</p>
             </div>
             <Permissions />
           </article>
           <article id="verify" className="sb-project is-flip" data-sb-reveal>
             <div className="sb-ptext">
-              <h2 className="sb-h2">Verify a record.</h2>
+              <h2 className="sb-h2">Signature verifier</h2>
               <p className="sb-body">Check every signature in an exported file. The record shows what happened up to the time of export.</p>
               <p className="sb-meta sb-credit">02 / Local verification</p>
             </div>

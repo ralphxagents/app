@@ -24,6 +24,7 @@ export function Permissions(){
     authorize(!busy&&active?state!.expiry:0)
     return ()=>authorize(0)
   },[active,busy,state,authorize])
+  const seconds=active?Math.ceil((state!.expiry-now)/1000):ttl
   const count=journal?.entries.length??0
   async function sign(action:string){
     setBusy(true)
@@ -54,6 +55,10 @@ export function Permissions(){
   }
   return <div className="rx-panel">
     <div className="rx-row sb-meta"><span>Block Reader</span><span>{active?'Active · '+Math.ceil((state!.expiry-now)/1000)+'s':!state?'New':state.status==='GRANTED'?'Expired':state.status.toLowerCase()}</span></div>
+    <div className="rx-dial"><div><small>{active?'Time remaining':'Grant duration'}</small>
+     <strong key={seconds}>{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</strong></div>
+     <div className="rx-clock" style={{background:'conic-gradient(#d5eea5 '+100*seconds/ttl+'%,#ffffff20 0)'}} aria-hidden="true"><i style={{transform:'rotate('+(active?-seconds*6:now/1000*6)+'deg)'}}/></div>
+    </div>
     <label className="rx-row">Access duration<select disabled={active||busy} value={ttl} onChange={e=>setTTL(+e.target.value)}><option value={60}>1 minute</option><option value={600}>10 minutes</option><option value={3600}>1 hour</option></select></label>
     <div className="rx-row">
       <button disabled={busy||(!active&&count>=23)} onClick={()=>sign(!journal?'register':active?'revoke':'grant')}>{busy?'Signing…':!journal?'Register agent':active?'Revoke access':'Grant access'}</button>
@@ -72,20 +77,25 @@ export function Permissions(){
 
 export function Verify(){
   const [result,set]=useState('Choose an exported RalphX record.')
+  const [metrics,measure]=useState('')
   const [busy,lock]=useState(false)
   async function check(file:File){
-    lock(true)
+    lock(true);measure('')
+    const start=performance.now()
     set('Checking signatures…')
     try{
       if(file.size>500000)throw Error()
       const j=JSON.parse(await file.text())
       const s=await verify(j)
+      measure(j.entries.length+' signed · '+file.size.toLocaleString()+' bytes · '+(performance.now()-start).toFixed(1)+' ms')
       set('Valid signatures · '+s.name+' · '+j.entries.length+' events · Last event: '+j.entries.at(-1).event[0])
     }catch{set('Could not verify this record. Check the JSON file.')}
     finally{lock(false)}
   }
   return <div className="rx-panel">
     <span className="sb-meta">SLH-DSA-SHA2-128s</span>
+    <div className="rx-fingerprint" aria-hidden="true">{Array.from({length:52},(_,i)=><i key={i} style={{height:25+75*Math.abs(Math.cos(i*.72))+'%',animationDelay:-i*.085+'s'}}/>)}</div>
+    {metrics&&<small>{metrics}</small>}
     <label className="rx-file">Choose JSON<input disabled={busy} type="file" accept=".json" onChange={e=>{
       const file=e.target.files?.[0]
       if(file)void check(file)
