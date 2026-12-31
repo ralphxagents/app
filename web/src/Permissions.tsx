@@ -1,0 +1,87 @@
+import {useState, useRef, useEffect} from 'react'
+import {slh_dsa_sha2_128s as slh} from '@noble/post-quantum/slh-dsa.js'
+import {hex,hash,digest,verify,skill} from './journal.mjs'
+import block from './block.json'
+
+type Journal = {key:string, entries:{event:(string|number)[],sig:string}[]}
+type State = Awaited<ReturnType<typeof verify>>
+export function Permissions(){
+  const keys=useRef<ReturnType<typeof slh.keygen>>()
+  const [journal,setJournal]=useState<Journal>()
+  const [state,setState]=useState<State>()
+  const [now,tick]=useState(Date.now)
+  const [ttl,setTTL]=useState(600)
+  const [busy,setBusy]=useState(false)
+  const [show,setShow]=useState(false)
+  const [error,setError]=useState('')
+  useEffect(()=>{
+    const id=setInterval(()=>tick(Date.now()),1000)
+    return ()=>clearInterval(id)
+  },[])
+  const active=!!state && state.expiry>now
+  const count=journal?.entries.length??0
+  async function sign(action:string){
+    setBusy(true)
+    setError('')
+    try{
+      await new Promise(resolve=>setTimeout(resolve,70))
+      const pair=keys.current??=slh.keygen()
+      const next:Journal=structuredClone(journal??{key:hex(pair.publicKey),entries:[]})
+      const event:(string|number)[]=[action,Date.now()]
+      if(action==='register')event.push('Block Reader')
+      if(action==='grant')event.push(hex(await hash(skill)),ttl)
+      const message=await digest(next.key,count,state?.head??'',event)
+      next.entries.push({event,sig:hex(slh.sign(message,pair.secretKey))})
+      const checked=await verify(next)
+      setState(checked)
+      setJournal(next)
+      tick(Date.now())
+      setShow(false)
+    }catch{setError('Signing failed. Use a secure browser connection and retry.')}
+    finally{setBusy(false)}
+  }
+  function download(){
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(journal)],{type:'application/json'}))
+    a.download='ralphx-'+count+'.json'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+  }
+  return <div className="rx-panel">
+    <div className="rx-row sb-meta"><span>Block Reader</span><span>{active?'Active · '+Math.ceil((state!.expiry-now)/1000)+'s':!state?'New':state.status==='GRANTED'?'Expired':state.status.toLowerCase()}</span></div>
+    <label className="rx-row">Access duration<select disabled={active||busy} value={ttl} onChange={e=>setTTL(+e.target.value)}><option value={60}>1 minute</option><option value={600}>10 minutes</option><option value={3600}>1 hour</option></select></label>
+    <div className="rx-row">
+      <button disabled={busy||(!active&&count>=23)} onClick={()=>sign(!journal?'register':active?'revoke':'grant')}>{busy?'Signing…':!journal?'Register agent':active?'Revoke access':'Grant access'}</button>
+      {journal&&<button disabled={busy} onClick={download}>Export JSON</button>}
+    </div>
+    {active&&<button onClick={()=>setShow(!show)}>{show?'Hide':'Read'} snapshot</button>}
+    {active&&show&&<output>Block #{block.height} · {block.transactions} transactions · {(100*block.gasUsed/block.gasLimit).toFixed(2)}% gas used</output>}
+    <small aria-live="polite">{error||(count>=23?'Session limit. Export your record before refreshing.':'Keys stay in this tab. Export before refreshing.')}</small>
+  </div>
+}
+
+export function Verify(){
+  const [result,set]=useState('Choose an exported RalphX record.')
+  const [busy,lock]=useState(false)
+  async function check(file:File){
+    lock(true)
+    set('Checking signatures…')
+    try{
+      if(file.size>500000)throw Error()
+      const j=JSON.parse(await file.text())
+      const s=await verify(j)
+      set('Valid signatures · '+s.name+' · '+j.entries.length+' events · Last event: '+j.entries.at(-1).event[0])
+    }catch{set('Could not verify this record. Check the JSON file.')}
+    finally{lock(false)}
+  }
+  return <div className="rx-panel">
+    <span className="sb-meta">SLH-DSA-SHA2-128s</span>
+    <label className="rx-file">Choose JSON<input disabled={busy} type="file" accept=".json" onChange={e=>{
+      const file=e.target.files?.[0]
+      if(file)void check(file)
+      e.target.value=''
+    }}/></label>
+    <output aria-live="polite">{result}</output>
+    <small>Files stay on your device.</small>
+  </div>
+}

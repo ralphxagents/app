@@ -1,0 +1,14 @@
+@import "tailwindcss";
+body{margin:0;background:#303b25}
+.rx-panel{background:#303b25;color:#fff6e5;border-radius:24px;padding:clamp(22px,4vw,60px);display:grid;gap:24px;align-content:center;min-height:350px}
+.rx-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rx-panel .sb-meta{border-bottom:1px solid #fff6e540;padding-bottom:20px;text-transform:uppercase}
+.rx-panel select,.rx-panel button,.rx-file{background:#fff6e5;color:#303b25;border-radius:40px;padding:12px 20px;cursor:pointer;position:relative;text-align:center}
+.rx-file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.rx-file:focus-within{outline:2px solid white;outline-offset:4px}
+.rx-panel button+button{background:transparent;color:inherit;border:1px solid}
+.rx-panel button:disabled{opacity:.6;cursor:wait}
+.rx-panel small{opacity:.8}
+.rx-panel button:hover,.rx-file:hover{background:#d7dfbb;color:#202b15}
+@media(max-width:480px){.sb-root .sb-nav{font-size:11px;gap:9px}.sb-root .sb-logo{gap:5px}.sb-root .sb-head{gap:6px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
