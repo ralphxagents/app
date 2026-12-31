@@ -1,4 +1,3 @@
-import {Contract} from "./Contract"
 import {Pulse} from './Pulse'
 import {useEffect,useState,useRef} from 'react'
 import './desk.css'
@@ -77,7 +76,6 @@ export default function Desk(){
  const active=a&&!a.stopped&&a.expires>Date.now()
  return <div className="desk" data-working={!!busy}>
   <header><a href="/"><img src="/mark.svg" alt=""/>RalphX</a><span>Agent desk</span><a href="/#work">Block Reader</a></header>
-  <Contract/>
   <main>
    <div className="drow"><h1>Wallet watch</h1><small>X LAYER　/　196</small></div>
    <div className="dgrid">
