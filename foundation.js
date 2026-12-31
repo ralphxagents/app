@@ -63,11 +63,11 @@ async function api(route,data={}){
 if(online)api('session').then(raw=>{
  const info=JSON.parse(raw);session=info.session
  $('ai').disabled=!info.ready
- $('mode').textContent=info.ready?'SERVER · OPENROUTER CONFIGURED':'SERVER · API KEY / MODEL REQUIRED'
+ $('mode').textContent=info.ready?'SERVER · AI CONFIGURED':'SERVER · API KEY / MODEL REQUIRED'
 }).catch(e=>$('mode').textContent=e.message)
 $('ai').onclick=async()=>{
  if(!state||state.expiry<=Date.now())return $('result').textContent='Aktifkan izin dulu.'
- if(!confirm('Kirim statistik blok publik ke OpenRouter? Biaya model dapat berlaku.'))return
+ if(!confirm('Kirim statistik blok publik ke layanan AI? Biaya model dapat berlaku.'))return
  $('ai').disabled=true;$('result').textContent='Membaca X Layer…'
  try{$('result').textContent=await api('report')}catch(e){$('result').textContent=e.message}
  finally{$('ai').disabled=false}

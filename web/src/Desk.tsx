@@ -111,7 +111,7 @@ export default function Desk(){
        {active&&!a.report&&<button disabled={!!busy||!data?.online||a.issue} onClick={()=>void run('summary',{id:a.id})}>{busy==='summary'?'Summarizing…':'Summarize with AI'}</button>}
        <button disabled={!!busy} onClick={()=>{if(active||confirm('Delete this agent and its history?'))void run(active?'stop':'remove',{id:a.id})}}>{active?'Stop agent':'Delete history'}</button>
       </div>
-      {a.report?<article><small>OpenRouter · through #{a.report.height}</small><p>{a.report.summary}</p></article>:active&&<p>One AI report per agent. Only aggregate metrics go to OpenRouter.</p>}
+      {a.report?<article><small>RalphX AI · through #{a.report.height}</small><p>{a.report.summary}</p></article>:active&&<p>One AI report per agent. Only aggregate metrics go to the AI provider.</p>}
       <div className="drow"><h2>Activity</h2><button aria-pressed={filter} onClick={()=>show(!filter)}>Alerts only</button></div>
       {a.history.filter(e=>!filter||e.alert).reverse().map(e=><article key={e.hash}><strong>{e.alert?'Alert · ':''}{format(e.amount)} OKB</strong><p>{date(e.time)} · #{e.height}</p><code>To {e.to}</code><code>Tx {e.hash}</code></article>)}
       {!a.history.some(e=>!filter||e.alert)&&<p>No matching transfers in the observed blocks.</p>}

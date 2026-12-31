@@ -45,7 +45,7 @@ export function Analysis({journal,head,secret,expiry}:{journal:unknown,head:stri
    <strong>Analyzed block #{result.height}</strong>
    <p>{result.summary}</p><code>{result.hash}</code>
   </div>:<>
-   <small>Send the signed record to RalphX for verification. OpenRouter receives public block data only. One request per grant.</small>
+   <small>Send the signed record to RalphX for verification. Only public block data goes to the AI provider. One request per grant.</small>
    <button disabled={busy} onClick={analyze}>{busy?'Analyzing…':'Analyze latest block'}</button>
    <small role="status">{message}</small>
   </>}
