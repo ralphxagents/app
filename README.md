@@ -2,6 +2,12 @@
 
 [Live website](https://ralphxagents.com/) · [Agent Desk](https://ralphxagents.com/app/) · [Verify JSON](https://ralphxagents.com/#verify) · [Core verifier](https://github.com/ralphxagents/ralphx) · [Gateway](https://github.com/ralphxagents/gateway)
 
+**$RALPHX · X Layer · Chain ID 196**
+
+```text
+0x9d611d1ef54482c51c541995ae5a3cf4987dee22
+```
+
 RalphX gives you a live view of X Layer activity and tools for monitoring public addresses. This repository contains two builds. Choose the one that matches what you want to test.
 
 | Build | Working directory | Output | Purpose |

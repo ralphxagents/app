@@ -1,3 +1,4 @@
+import {Contract} from "../../Contract"
 import {Pulse} from "../../Pulse"
 import {HeightTape} from "../../Live"
 "use client"
@@ -569,6 +570,7 @@ export default function SwitchboardFolioTemplate({
           </a>
           <nav className="sb-nav sb-in" aria-label="Sections" data-quiet style={{ "--d": "0.2s" } as React.CSSProperties}>
             <a href="/app/">Open app</a>
+            <a href="#contract">CA</a>
             <a href="#process">Roadmap</a>
             <a className="rx-x" href={social} aria-label="RalphX on X"><XMark /></a>
           </nav>
@@ -594,6 +596,7 @@ export default function SwitchboardFolioTemplate({
         </div>
       </section>
 
+      <Contract/>
       <main className="sb-page">
         <Story />
         <section className="sb-work" id="work" aria-label="Products">
