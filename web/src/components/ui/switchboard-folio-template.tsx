@@ -453,8 +453,14 @@ function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObject<HTM
   return <canvas ref={canvasRef} className="sb-board" aria-hidden="true" />
 }
 
+function XMark() {
+  return <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+    <path fillRule="evenodd" d="M18.9 2H22l-7.55 8.63L23.33 22h-6.96l-5.45-7.13L4.68 22H1.56l7.9-9.03L.94 2h7.14L13 8.5 18.9 2ZM17.8 20h1.92L7.04 3.9H4.98L17.8 20Z"/>
+  </svg>
+}
+
 const STEPS_COPY = [
-  ["Onchain permits", "Set a usage limit and revoke access on X Layer."],
+  ["Onchain permits", "Planned: set usage limits and revoke agent access through a smart contract on X Layer."],
 ]
 
 export default function SwitchboardFolioTemplate({
@@ -563,8 +569,8 @@ export default function SwitchboardFolioTemplate({
           </a>
           <nav className="sb-nav sb-in" aria-label="Sections" data-quiet style={{ "--d": "0.2s" } as React.CSSProperties}>
             <a href="/app/">Open app</a>
-            <a href="#process">Coming soon</a>
-            <a href={social}>X</a>
+            <a href="#process">Roadmap</a>
+            <a className="rx-x" href={social} aria-label="RalphX on X"><XMark /></a>
           </nav>
         </header>
         <div className="sb-copy">
@@ -613,7 +619,7 @@ export default function SwitchboardFolioTemplate({
         <Explore />
         <section className="sb-process" id="process" aria-labelledby="sb-process-h">
           <h2 className="sb-h2 sb-process-h" id="sb-process-h" data-sb-reveal>
-            Coming soon
+            Roadmap
           </h2>
           <ol className="sb-steps">
             {STEPS_COPY.map(([t, d], i) => (
@@ -653,8 +659,8 @@ export default function SwitchboardFolioTemplate({
         <span className="sb-meta">© 2026 {name}</span>
         <nav className="sb-foot-nav sb-meta" aria-label="Footer">
           <a href="#work">Try it</a>
-          <a href="#process">Coming soon</a>
-          <a href={social}>@RalphXagents</a>
+          <a href="#process">Roadmap</a>
+          <a className="rx-x-foot" href={social}><XMark />@RalphXagents</a>
           <a href="#top">Back to top</a>
         </nav>
       </footer>
@@ -679,7 +685,8 @@ const CSS =
   ".sb-logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--sb-display);font-weight:600;font-size:var(--sb-f2);line-height:1;padding:8px 0;cursor:pointer}" +
   ".sb-mark{position:relative;width:30px;height:18px;border-radius:9px;background:var(--sb-white);flex:none}" +
   ".sb-mark::after{content:\"\";position:absolute;right:3px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--sb-cobalt)}" +
-  ".sb-nav{display:flex;gap:clamp(14px,2.2vw,32px);font-family:var(--sb-mono);font-size:var(--sb-f1);cursor:default}" +
+  ".sb-nav a.rx-x{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid currentColor;border-radius:50%;background:none;transition:color .2s,background-color .2s}.sb-nav a.rx-x:is(:hover,:focus-visible){background:#fff6e5;color:#28331f}.sb-foot-nav .rx-x-foot{display:inline-flex;align-items:center;gap:8px}.rx-x-foot svg{width:14px;height:14px}@media(max-width:370px){.sb-root .sb-nav{gap:6px;font-size:10px}.sb-root .sb-logo{font-size:16px}.sb-nav a.rx-x{width:36px;height:36px}}" +
+  ".sb-nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,32px);font-family:var(--sb-mono);font-size:var(--sb-f1);cursor:default}" +
   ".sb-nav a{padding:8px 0;cursor:pointer;background:linear-gradient(currentColor,currentColor) left calc(100% - 4px)/0 1px no-repeat;transition:background-size .35s var(--sb-ease)}" +
   ".sb-copy{grid-row:3;position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px clamp(24px,5vw,96px);cursor:default}" +
   ".sb-h1{flex:0 0 auto;font-family:var(--sb-display);font-weight:600;font-size:var(--sb-f3);line-height:1.04;letter-spacing:-.02em}" +
