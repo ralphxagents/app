@@ -1,7 +1,7 @@
 import {useState, useRef, useEffect} from 'react'
 import {slh_dsa_sha2_128s as slh} from '@noble/post-quantum/slh-dsa.js'
 import {hex,hash,digest,verify,skill} from './journal.mjs'
-import block from './block.json'
+import {BlockView,useReader} from './Live'
 
 type Journal = {key:string, entries:{event:(string|number)[],sig:string}[]}
 type State = Awaited<ReturnType<typeof verify>>
@@ -12,13 +12,17 @@ export function Permissions(){
   const [now,tick]=useState(Date.now)
   const [ttl,setTTL]=useState(600)
   const [busy,setBusy]=useState(false)
-  const [show,setShow]=useState(false)
+  const {authorize}=useReader()
   const [error,setError]=useState('')
   useEffect(()=>{
     const id=setInterval(()=>tick(Date.now()),1000)
     return ()=>clearInterval(id)
   },[])
   const active=!!state && state.expiry>now
+  useEffect(()=>{
+    authorize(!busy&&active?state!.expiry:0)
+    return ()=>authorize(0)
+  },[active,busy,state,authorize])
   const count=journal?.entries.length??0
   async function sign(action:string){
     setBusy(true)
@@ -36,7 +40,7 @@ export function Permissions(){
       setState(checked)
       setJournal(next)
       tick(Date.now())
-      setShow(false)
+
     }catch{setError('Signing failed. Use a secure browser connection and retry.')}
     finally{setBusy(false)}
   }
@@ -54,8 +58,7 @@ export function Permissions(){
       <button disabled={busy||(!active&&count>=23)} onClick={()=>sign(!journal?'register':active?'revoke':'grant')}>{busy?'Signing…':!journal?'Register agent':active?'Revoke access':'Grant access'}</button>
       {journal&&<button disabled={busy} onClick={download}>Export JSON</button>}
     </div>
-    {active&&<button onClick={()=>setShow(!show)}>{show?'Hide':'Read'} snapshot</button>}
-    {active&&show&&<output>Block #{block.height} · {block.transactions} transactions · {(100*block.gasUsed/block.gasLimit).toFixed(2)}% gas used</output>}
+    {active&&!busy&&<BlockView/>}
     {journal&&state&&<div className="rx-log">
       <span>Signed history</span>
       {journal.entries.map(({event},i)=><div className="rx-row" key={i}><span>{String(i+1).padStart(2,'0')} / {event[0]}</span><time>{new Date(event[1]).toLocaleTimeString()}</time></div>)}

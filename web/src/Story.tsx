@@ -1,11 +1,11 @@
 import {useEffect,useRef,useState} from 'react'
-import block from './block.json'
+import {BlockView} from './Live'
 import './story.css'
 
 const mark='M0 0H430V196H216V404H0Z M432 197H652V301Q652 481 443 550L607 698H352L218 549V406H265Q432 406 432 298Z'
 const frames=[
  [mark,'Identity','Who gets access?','Register Block Reader in this tab. RalphX generates a temporary signing key for its history.'],
- ['M205 110a180 180 0 1 0 0 360a180 180 0 1 0 0-360 M205 215a75 75 0 1 0 0 150a75 75 0 1 0 0-150 M365 240H650V435H568V340H498V405H425V340H365Z','Scope','One task.','A grant lets the reader open a saved X Layer block. It cannot move funds or sign wallet transactions.'],
+ ['M205 110a180 180 0 1 0 0 360a180 180 0 1 0 0-360 M205 215a75 75 0 1 0 0 150a75 75 0 1 0 0-150 M365 240H650V435H568V340H498V405H425V340H365Z','Scope','One task.','A grant lets the reader read the latest X Layer block. It cannot move funds or sign wallet transactions.'],
  ['M326 12L605 118V300Q605 540 326 682Q47 540 47 300V118Z M326 110L135 182V300Q135 458 326 575Q517 458 517 300V182Z M175 307L228 258L301 331L423 202L478 251L301 438Z','Duration','How long?','Choose a minute, ten minutes or an hour. When time runs out, the reader stops.'],
  ['M46 100L140 12L326 253L512 12L606 100L410 349L606 598L512 686L326 445L140 686L46 598L242 349Z','Revocation','Stop early.','Revoke access while the grant is active. The next read requires a new grant.'],
  [mark,'Record','Keep the history.','Download the signed record before you close this tab. Check it independently in the verifier below.']
@@ -67,7 +67,7 @@ export function Story(){
 }
 
 const uses=[
- ['01','Test expiry','Grant one minute of access. Read the snapshot, then watch the read control disappear when time runs out.'],
+ ['01','Test expiry','Grant one minute of access. Watch the feed stop when time runs out.'],
  ['02','Compare records','Export a record before and after revoking access. Verify both to compare their last signed events.'],
  ['03','Check a handoff','Send an exported record to a reviewer. They can verify the signatures without your private key.']
 ]
@@ -84,11 +84,8 @@ export function Explore(){
    </article>)}</div>
   </section>
   <section className="rx-chain">
-   <div className="sb-meta">X LAYER / SAVED SNAPSHOT</div>
-   <h2 data-sb-reveal>#{block.height}</h2>
-   <div className="rx-row"><span>{block.transactions} transactions</span><span>{(100*block.gasUsed/block.gasLimit).toFixed(2)}% gas used</span></div>
-   <div className="rx-dots" aria-hidden="true">{Array.from({length:block.transactions},(_,i)=><i key={i} style={{animationDelay:-(i%42)*.1+'s'}}/>)}</div>
-   <div className="sb-meta">ONE SQUARE PER TRANSACTION</div>
+   <div className="sb-meta">X LAYER / BLOCK READER</div>
+   <BlockView large/>
   </section>
   <section className="rx-dev" data-sb-reveal>
    <div><span className="sb-meta">DEVELOPERS / NODE 24</span><h2 className="sb-h2">Verify locally.</h2><a href="https://github.com/ralphxagents/ralphx">View source on GitHub</a></div>
@@ -98,7 +95,7 @@ export function Explore(){
 }
 const questions=[
  ['Do I need a wallet?','No. The browser signs permission events locally. No wallet connection or gas payment is required.'],
- ['Is the block live?','The public reader uses a saved snapshot. The permission controls this demo reader only. The underlying block is public.'],
+ ['Is the block live?','With an active grant, your browser checks the X Layer RPC every three seconds. This controls the reader in this tab only. Block data is public.'],
  ['What happens when I refresh?','The temporary key and session history disappear. Export the JSON first if you want to verify it later.'],
  ['What does a valid signature prove?','The signed events match the public key in the file. A valid export may be outdated. It cannot prove the agent ran or that access is still active.']
 ]

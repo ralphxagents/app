@@ -447,7 +447,7 @@ function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObject<HTM
 }
 
 const STEPS_COPY = [
-  ["Live block reports", "Ask for an AI summary of the latest X Layer block."],
+  ["AI block analysis", "Ask for an AI summary of the latest X Layer block."],
   ["Onchain permits", "Set a usage limit and revoke access on X Layer."],
 ]
 
@@ -571,7 +571,7 @@ export default function SwitchboardFolioTemplate({
           </h1>
           <div className="sb-side" data-quiet>
             <p className="sb-lede sb-in" style={{ "--d": "1.3s" } as React.CSSProperties}>
-              Give an agent temporary access to an X Layer block snapshot. Revoke it at any time.
+              Give an agent temporary access to live X Layer blocks. Revoke it at any time.
             </p>
             <a className="sb-cta sb-in" href="#work" style={{ "--d": "1.5s" } as React.CSSProperties}>
               Try RalphX
@@ -586,7 +586,7 @@ export default function SwitchboardFolioTemplate({
           <article className="sb-project" data-sb-reveal>
             <div className="sb-ptext">
               <h2 className="sb-h2">Set a time limit.</h2>
-              <p className="sb-body">Register Block Reader, choose a duration and grant access. Export the signed history to check it later.</p>
+              <p className="sb-body">Register Block Reader, choose a duration and grant access. The latest block refreshes every three seconds.</p>
               <p className="sb-meta sb-credit">01 / Local alpha</p>
             </div>
             <Permissions />
