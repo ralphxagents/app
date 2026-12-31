@@ -1,0 +1,13 @@
+{
+  "name": "ralphx-app",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "@noble/post-quantum": "0.8.2"
+  }
+}
