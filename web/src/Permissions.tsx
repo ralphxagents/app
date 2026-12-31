@@ -56,6 +56,11 @@ export function Permissions(){
     </div>
     {active&&<button onClick={()=>setShow(!show)}>{show?'Hide':'Read'} snapshot</button>}
     {active&&show&&<output>Block #{block.height} · {block.transactions} transactions · {(100*block.gasUsed/block.gasLimit).toFixed(2)}% gas used</output>}
+    {journal&&state&&<div className="rx-log">
+      <span>Signed history</span>
+      {journal.entries.map(({event},i)=><div className="rx-row" key={i}><span>{String(i+1).padStart(2,'0')} / {event[0]}</span><time>{new Date(event[1]).toLocaleTimeString()}</time></div>)}
+      <small>Latest record hash</small><code key={state.head}>{state.head}</code>
+    </div>}
     <small aria-live="polite">{error||(count>=23?'Session limit. Export your record before refreshing.':'Keys stay in this tab. Export before refreshing.')}</small>
   </div>
 }

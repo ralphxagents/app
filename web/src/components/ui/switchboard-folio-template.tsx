@@ -1,5 +1,6 @@
 "use client"
 
+import {Story,Explore,FAQ} from "../../Story"
 import * as React from "react"
 
 import {Permissions, Verify} from "../../Permissions"
@@ -580,6 +581,7 @@ export default function SwitchboardFolioTemplate({
       </section>
 
       <main className="sb-page">
+        <Story />
         <section className="sb-work" id="work" aria-label="Products">
           <article className="sb-project" data-sb-reveal>
             <div className="sb-ptext">
@@ -589,7 +591,7 @@ export default function SwitchboardFolioTemplate({
             </div>
             <Permissions />
           </article>
-          <article className="sb-project is-flip" data-sb-reveal>
+          <article id="verify" className="sb-project is-flip" data-sb-reveal>
             <div className="sb-ptext">
               <h2 className="sb-h2">Verify a record.</h2>
               <p className="sb-body">Check every signature in an exported file. The record shows what happened up to the time of export.</p>
@@ -599,6 +601,7 @@ export default function SwitchboardFolioTemplate({
           </article>
         </section>
 
+        <Explore />
         <section className="sb-process" id="process" aria-labelledby="sb-process-h">
           <h2 className="sb-h2 sb-process-h" id="sb-process-h" data-sb-reveal>
             Coming soon
@@ -617,6 +620,7 @@ export default function SwitchboardFolioTemplate({
           </ol>
         </section>
 
+        <FAQ />
         <section className="sb-contact" id="contact" aria-labelledby="sb-contact-h">
           <h2 className="sb-h2" id="sb-contact-h" data-sb-reveal>
             Follow RalphX on X
@@ -624,6 +628,7 @@ export default function SwitchboardFolioTemplate({
           <a className="sb-mail" href={social} data-sb-reveal>
             @RalphXagents
           </a>
+          <a className="rx-git" href="https://github.com/ralphxagents">GitHub</a>
           <div className="sb-row" data-sb-reveal aria-hidden="true">
             {Array.from({ length: 24 }, (_, i) => (
               <span className="sb-sw sb-sw-s" key={i} style={{ "--i": i } as React.CSSProperties}>
@@ -632,6 +637,7 @@ export default function SwitchboardFolioTemplate({
             ))}
           </div>
         </section>
+        <div className="rx-end" aria-hidden="true" data-sb-reveal>{Array.from('RalphX',(letter,i)=><span key={i} style={{transitionDelay:i*70+'ms'}}>{letter}</span>)}</div>
       </main>
 
       <footer className="sb-foot">
