@@ -4,7 +4,7 @@ import {hash,hex} from './journal.mjs'
 
 const url='https://api.ralphxagents.com/analysis'
 export function Analysis({journal,head,secret,expiry}:{journal:unknown,head:string,secret:Uint8Array,expiry:number}){
- const [ready,setReady]=useState(false)
+ const [ready,setReady]=useState<boolean|null>(null)
  const [busy,setBusy]=useState(false)
  const [message,setMessage]=useState('')
  const [result,setResult]=useState<{height:number,hash:string,summary:string}>()
@@ -13,8 +13,8 @@ export function Analysis({journal,head,secret,expiry}:{journal:unknown,head:stri
   const control=new AbortController()
   const timer=setTimeout(()=>control.abort(),9000)
   fetch(url+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:control.signal,credentials:'omit'})
-   .then(async r=>{if(r.ok&&(await r.json()).enabled===true)setReady(true)})
-   .catch(()=>{}).finally(()=>clearTimeout(timer))
+   .then(async r=>{setReady(r.ok&&(await r.json()).enabled===true)})
+   .catch(()=>setReady(false)).finally(()=>clearTimeout(timer))
   return ()=>{control.abort();clearTimeout(timer);pending.current?.abort()}
  },[])
  async function analyze(){
@@ -41,7 +41,7 @@ export function Analysis({journal,head,secret,expiry}:{journal:unknown,head:stri
  }
  return <div className="rx-log">
   <span>AI Block Analysis</span>
-  {!ready?<small>Coming soon</small>:result?<div aria-live="polite">
+  {!ready?<small>{ready===null?'Connecting to RalphX…':'AI temporarily unavailable. Block reading still works.'}</small>:result?<div aria-live="polite">
    <strong>Analyzed block #{result.height}</strong>
    <p>{result.summary}</p><code>{result.hash}</code>
   </div>:<>

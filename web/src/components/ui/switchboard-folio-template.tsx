@@ -1,3 +1,4 @@
+import {HeightTape} from "../../Live"
 "use client"
 
 import {Story,Explore,FAQ} from "../../Story"
@@ -208,7 +209,7 @@ function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObject<HTM
     let drawn = new Float32Array(0)
     let raf = 0
     let last = performance.now()
-    let clock = 0
+    let clock = 0, phase = 0
     let opened = false
     let waveAt = -1
     let visible = true
@@ -331,10 +332,10 @@ function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObject<HTM
       clock += dt
       if (!L || !visible) return
       const R = L.pitch * 3.4
-      // an ambient front crosses the board every 9 s, diagonally, and leans what it passes
-      const cyc = clock % 9
-      const front = still ? -1 : (cyc - 2.6) / 2.6
-      const span = L.cols + L.rows
+      const moving=!still && host.dataset.paused!=="true" && clock-waveAt>1.55
+      if(moving)phase+=dt
+      const strength=still?0:clamp01(phase/1.2)
+      const crest=(phase*.27)%1
       for (let i = 0; i < n; i++) {
         if (L.quiet[i]) continue
         let target = 0
@@ -347,11 +348,16 @@ function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObject<HTM
             const d = Math.sqrt(dx * dx + dy * dy) / R
             if (d < 1) target = (1 - d) * (1 - d)
           }
-          if (front >= 0 && front <= 1.3) {
-            const u = Math.abs((c + r) / span - front)
-            if (u < 0.06) target = Math.max(target, 0.32 * (1 - u / 0.06))
-          }
-          if (target > 0 || lean[i] > 0.001) lean[i] = damp(lean[i], target, dt, 0.16)
+          // Two travelling ribbons pass behind the individual letter switches.
+          const x=c/L.cols,y=r/L.rows
+          const path=.48+.25*Math.sin(x*5.4-phase*1.25)+.10*Math.sin(x*10+phase*.7)
+          const gap=Math.abs(y-path)
+          const echo=Math.abs(y-(.48+.32*Math.cos(x*4.3+phase*.89)))
+          const pulse=Math.max(0,1-Math.abs(x-crest*1.4+.2+y*.16)/.14)
+          const wave=Math.max(1-gap*18,.55-Math.abs(gap-.096)*12,.78-echo*16,0)
+          const ambient=on[i]?pulse*.22:Math.max(wave*.92,pulse*.51)
+          target=Math.max(target,ambient*strength)
+          if (target > 0 || lean[i] > 0.001) lean[i] = damp(lean[i], target, dt, 0.075)
           else lean[i] = 0
         }
         const p = pos(i)
@@ -460,6 +466,7 @@ export default function SwitchboardFolioTemplate({
 }: SwitchboardFolioTemplateProps) {
   const rootRef = React.useRef(null as HTMLDivElement | null)
   const heroRef = React.useRef(null as HTMLElement | null)
+  const [paused,setPaused]=React.useState(false)
   const [ready, setReady] = React.useState(false)
   const [fontsOk, setFontsOk] = React.useState(!fontHref)
   // the board waits for the three faces (or 1.6 s at most), so it is laid out once, around the real type
@@ -545,7 +552,8 @@ export default function SwitchboardFolioTemplate({
       <style>{CSS}</style>
       {fontHref && <link rel="stylesheet" href={fontHref} onLoad={onFonts} onError={() => setFontsOk(true)} />}
 
-      <section ref={heroRef} className="sb-hero" style={{ minHeight: height }} id="top">
+      <section data-paused={paused} ref={heroRef} className="sb-hero" style={{ minHeight: height }} id="top">
+        <HeightTape paused={paused} toggle={()=>setPaused(v=>!v)}/>
         <Board hostRef={heroRef} word={word} armed={fontsOk} onReady={onReady} />
         <header className="sb-head">
           <a className="sb-logo sb-in" href="#top" data-quiet style={{ "--d": "0.1s" } as React.CSSProperties}>
@@ -663,7 +671,7 @@ const CSS =
   ".sb-body{font-size:var(--sb-f2);color:var(--sb-soft);max-width:38ch;text-wrap:pretty}" +
   ".sb-h2{font-family:var(--sb-display);font-weight:600;font-size:var(--sb-f3);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}" +
   /* hero */
-  ".sb-hero{position:relative;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.2vw,28px) var(--sb-g) 56px;background:var(--sb-cobalt);color:var(--sb-white);overflow:hidden;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}" +
+  ".sb-hero{position:relative;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.2vw,28px) var(--sb-g) 78px;background:var(--sb-cobalt);color:var(--sb-white);overflow:hidden;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}" +
   ".sb-board{position:absolute;left:0;top:0;display:block;max-width:none;pointer-events:none}" +
   ".sb-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px}" +
   ".sb-logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--sb-display);font-weight:600;font-size:var(--sb-f2);line-height:1;padding:8px 0;cursor:pointer}" +

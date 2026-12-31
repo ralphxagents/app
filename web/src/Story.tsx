@@ -1,3 +1,4 @@
+import {City} from './City'
 import {useEffect,useRef,useState} from 'react'
 import {BlockView} from './Live'
 import './story.css'
@@ -52,6 +53,7 @@ export function Story(){
  },[])
  return <>
   <section className="rx-intro" data-sb-reveal><span className="sb-meta">RALPHX / X LAYER</span><h2>A task takes a minute.<br/><em>Why leave access open?</em></h2></section>
+  <City/>
   <section className="rx-story" ref={root} aria-label="Permission walkthrough">
    <div className="rx-stick">
     <canvas width="860" height="860" ref={board} aria-hidden="true"/>

@@ -12,3 +12,12 @@ body{margin:0;background:#303b25}
 .rx-panel button:hover,.rx-file:hover{background:#d7dfbb;color:#202b15}
 @media(max-width:480px){.sb-root .sb-nav{font-size:11px;gap:9px}.sb-root .sb-logo{gap:5px}.sb-root .sb-head{gap:6px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.rx-tape{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:center;background:#202c19;color:#fff6e5;padding:0 var(--sb-g);height:46px;gap:18px;font:12px var(--sb-mono);letter-spacing:.04em;overflow:hidden}
+.rx-tape b{font-weight:400;animation:rx-in .55s ease-out;min-width:10ch}
+.rx-tape div{flex:1;display:flex;align-items:center;justify-content:space-between;height:24px;overflow:hidden}
+.rx-tape i{width:clamp(2px,.44vw,9px);height:100%;background:#bac798;border-radius:5px;animation:rx-signal 2.45s infinite ease-in-out}
+.rx-tape button{width:42px;height:42px;font-weight:bold}
+@keyframes rx-signal{0%,65%,100%{opacity:.4;transform:scaleY(.18)}25%{opacity:1;transform:scaleY(.95)}45%{transform:scaleY(.4)}}
+.sb-root:has([data-paused=true]) :is(.rx-pan,.rx-train,.rx-tape i,.rx-flow div,.rx-dots i,.rx-trace i){animation-play-state:paused!important}
+@media(max-width:600px){.rx-tape{gap:9px;font-size:10px}.rx-tape i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.rx-tape i,.rx-tape b{animation:none}.rx-tape i{height:4px}}

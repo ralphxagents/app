@@ -73,3 +73,40 @@ export function BlockView({large=false}:{large?:boolean}){
   <code>Hash　{b.hash}</code>
  </div>
 }
+
+// Public height only. The agent's full-block feed still requires a signed grant.
+export function HeightTape({paused,toggle}:{paused:boolean,toggle:()=>void}){
+ const [height,setHeight]=useState<number>()
+ const [visible,setVisible]=useState(false)
+ useEffect(()=>{
+  const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting))
+  observer.observe(document.getElementById('top')!)
+  return ()=>observer.disconnect()
+ },[])
+ useEffect(()=>{
+  if(!visible||paused)return
+  let closed=false,timer=0,active:AbortController|undefined
+  async function sample(){
+   if(closed||document.hidden)return
+   const controller=active=new AbortController()
+   const timeout=setTimeout(()=>controller.abort(),10000)
+   try{
+    const h=quantity(await rpc('eth_blockNumber',[],controller.signal))
+    if(!closed&&!controller.signal.aborted)setHeight(h)
+   }catch{if(!closed)setHeight(undefined)}
+   finally{
+    clearTimeout(timeout)
+    if(!closed&&controller===active&&!document.hidden)timer=window.setTimeout(sample,5000)
+   }
+  }
+  function refresh(){clearTimeout(timer);active?.abort();void sample()}
+  document.addEventListener('visibilitychange',refresh)
+  void sample()
+  return ()=>{closed=true;clearTimeout(timer);active?.abort();document.removeEventListener('visibilitychange',refresh)}
+ },[visible,paused])
+ return <div className="rx-tape" data-quiet>
+  <span>X LAYER</span><b key={height}>{height?'#'+height:'MAINNET'}</b>
+  <div aria-hidden="true">{Array.from({length:72},(_,i)=><i key={i} style={{animationDelay:-i*.065+'s'}}/>)}</div>
+  <button aria-label={paused?'Resume motion':'Pause motion'} onClick={toggle}>{paused?'▶':'Ⅱ'}</button>
+ </div>
+}
