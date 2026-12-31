@@ -447,7 +447,6 @@ function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObject<HTM
 }
 
 const STEPS_COPY = [
-  ["AI block analysis", "Ask for an AI summary of the latest X Layer block."],
   ["Onchain permits", "Set a usage limit and revoke access on X Layer."],
 ]
 

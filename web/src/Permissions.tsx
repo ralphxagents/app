@@ -1,3 +1,4 @@
+import {Analysis} from './Analysis'
 import {useState, useRef, useEffect} from 'react'
 import {slh_dsa_sha2_128s as slh} from '@noble/post-quantum/slh-dsa.js'
 import {hex,hash,digest,verify,skill} from './journal.mjs'
@@ -59,6 +60,7 @@ export function Permissions(){
       {journal&&<button disabled={busy} onClick={download}>Export JSON</button>}
     </div>
     {active&&!busy&&<BlockView/>}
+    {active&&!busy&&keys.current&&state&&<Analysis key={state.head} head={state.head} secret={keys.current.secretKey} expiry={state.expiry} journal={journal}/>}
     {journal&&state&&<div className="rx-log">
       <span>Signed history</span>
       {journal.entries.map(({event},i)=><div className="rx-row" key={i}><span>{String(i+1).padStart(2,'0')} / {event[0]}</span><time>{new Date(event[1]).toLocaleTimeString()}</time></div>)}
