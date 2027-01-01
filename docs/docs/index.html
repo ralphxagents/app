@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RalphX Docs — Agents on X Layer</title>
+<meta name="description" content="Start a Block Reader session, monitor outgoing OKB transfers, and verify signed permission records with RalphX.">
+<link rel="icon" href="/mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ec;color:#202b1b;font:16px/1.6 Arial,sans-serif}a{color:inherit;text-underline-offset:4px}header{position:sticky;top:0;background:#27331e;color:#fff7e6;z-index:2}header div,main{max-width:1220px;margin:auto;padding:0 4vw;display:flex;align-items:center;gap:24px}header div{height:72px}header a,nav a{text-decoration:none}header a:first-child{display:flex;align-items:center;gap:10px;font:bold 24px Arial;letter-spacing:-1px;margin-right:auto}header img{width:29px}header span,small,th{font:12px monospace;text-transform:uppercase;letter-spacing:1px}header span{border-left:1px solid #ffffff50;padding-left:12px}header a:last-child{background:#fff7e6;color:#27331e;border-radius:50px;padding:8px 18px;font-size:14px}main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:6vw;align-items:start;padding-block:48px 120px}aside{position:sticky;top:104px;max-height:calc(100vh - 120px);overflow:auto}input,select{width:100%;padding:13px;border:1px solid #bec4b4;border-radius:9px;background:transparent;font:inherit;color:inherit}nav{margin-top:22px}nav a{display:block;font-size:14px;padding:8px 12px;border-left:2px solid #d8dccf}nav a.active,nav a:hover{background:#e5eadb;border-color:#43532a}select{display:none}h1,h2,h3{line-height:1.1;letter-spacing:-.045em;margin:0 0 20px}h1{font-size:clamp(36px,5vw,68px)}h2{font-size:clamp(29px,3vw,40px)}h3{font-size:24px;margin-top:32px}section{padding:44px 0;border-bottom:1px solid #ced3c3;scroll-margin-top:72px}#ralph-launch{margin-top:32px;padding:30px;background:#303c24;color:#fff8e8;border-radius:20px;position:relative;overflow:hidden;scroll-margin-top:90px}#ralph-launch:after{content:'';position:absolute;right:-16px;top:0;width:40%;height:100%;background:url(/mark.svg) right center/contain no-repeat;opacity:.07;pointer-events:none}small{color:#d7f29f}#ralph-launch h2{margin:14px 0;font-size:clamp(24px,3vw,38px)}.scroll,pre{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}td,th{padding:14px 12px;border-bottom:1px solid #d4dacb;vertical-align:top}th{background:#e6eadf}td:first-child{font-weight:bold}li{margin-bottom:12px}ol,ul{padding-left:22px}code{overflow-wrap:anywhere}pre{background:#25321e;color:ivory;padding:20px;border-radius:14px;font-size:14px}article a:hover{text-decoration-thickness:2px}
+@media(max-width:820px){main{display:block;padding:22px 5vw 80px}aside{position:static;margin-bottom:28px}nav,header div>a:nth-child(2){display:none}select{display:block;margin-top:8px}header div{gap:8px}#ralph-launch{padding:20px}table,tr,td{display:block}tr:first-child{display:none}td{border:0;padding:3px 0}tr{border-top:1px solid #ced3c3;padding:12px 0}td:before{content:attr(data-label);display:block;font:11px monospace;color:#536247;text-transform:uppercase;margin:6px 0}}
+</style></head><body>
+<header><div><a href="/"><img src="/mark.svg" alt="">RalphX <span>Docs</span></a><a href="https://github.com/ralphxagents/docs">GitHub</a><a href="/app/">Open app ↗</a></div></header>
+<main><aside><input type="search" placeholder="Search docs" aria-label="Search docs"><select aria-label="Jump to section"></select><nav aria-label="Contents"></nav></aside>
+<article><h1>Documentation</h1>
+<p>Read X Layer blocks, watch outgoing wallet transfers and verify signed permission records. You can get started with public data, without connecting a wallet.</p>
+<section id="ralph-launch"><small>$RALPH launch &nbsp; / &nbsp; X Layer</small><h2>January 1, 2027 · 15:00 UTC</h2>
+<a href="https://xeno.cash/">Xeno</a> &nbsp; · &nbsp; <a href="https://x.com/XenoDotCash">@XenoDotCash</a></section>
+<p role="status" hidden>No matching sections. Try “wallet” or “verify”.</p>
+<section id="start"><h2>Start here</h2><p>RalphX helps you inspect X Layer blocks, watch outgoing wallet activity and check the history of permissions you granted to a Block Reader. You can use these tools with public data. No wallet connection or private key is required.</p>
+<div class="scroll"><table><tr><th> I want to… </th><th> Open </th><th> What to look for </th></tr><tr><td> Inspect an individual transaction </td><td> <a href="https://ralphxagents.com/">Transaction Map</a> </td><td> Select a dot to pause the feed and see its transaction hash. </td></tr><tr><td> Compare recent blocks </td><td> <a href="https://ralphxagents.com/#work">Network Pulse</a> </td><td> Switch between transaction counts and gas utilization. </td></tr><tr><td> Run a timed reading session </td><td> <a href="https://ralphxagents.com/#work">Block Reader</a> </td><td> Choose a duration, grant access and revoke it early. </td></tr><tr><td> Monitor a public address </td><td> <a href="https://ralphxagents.com/app/">Wallet Watch</a> </td><td> Review outgoing OKB transfers and filter alerts. </td></tr><tr><td> Check a signed export </td><td> <a href="https://ralphxagents.com/#verify">Record Verifier</a> </td><td> Select the exported JSON and inspect the last signed event. </td></tr></table></div></section>
+<section id="block-reader"><h2>Your first Block Reader session</h2><ol><li>Open Block Reader and register an agent. The browser creates a temporary signing key in the current tab.</li><li>Choose <strong>1 minute</strong> and grant access. While the grant is active, the reader checks for a new block every three seconds.</li><li>Export the permission history. Keep this first file for comparison.</li><li>Revoke the grant before the minute ends, then export a second file.</li><li>Open Record Verifier and check each file separately. Compare the number of events and the last recorded action.</li></ol>
+<p>Both files can pass verification. The first captures the grant. The second also captures the revocation. The earlier file remains a valid historical record, so always check which export you are reviewing.</p>
+<p><strong>Export before reloading.</strong> Refreshing or closing the tab clears its temporary signing key and in-memory history.</p></section>
+<section id="network"><h2>Reading network activity</h2><p>Transaction Map shows a sampled block. Each dot represents one transaction. Select a dot to inspect its hash, then resume the feed when you are ready to move on.</p>
+<p>Network Pulse lets you compare several samples. Transaction count measures how many transactions a block contains. Gas utilization measures the share of its gas limit consumed. A block with fewer transactions can consume more gas if those transactions require more computation.</p>
+<p>The browser may skip blocks between samples. A paused feed, an inactive tab or an RPC interruption can create gaps. Use the displayed block number when comparing observations.</p>
+<h3>AI block analysis</h3>
+<p>During an eligible session, request a short explanation of a recent block. The gateway checks the signed permission history and request authorization, then retrieves public block data. The model receives block statistics. The returned height identifies the block used for the report.</p>
+<p>The network may advance while the report is generated. Compare the report with the same block height. Requests are subject to shared limits, and a failed attempt can still consume quota.</p></section>
+<section id="wallet-watch"><h2>Wallet Watch</h2><p>Open <a href="https://ralphxagents.com/app/">Agent Desk</a> in the browser profile you plan to use later.</p>
+<ol><li>Enter a public X Layer wallet address.</li><li>Choose a monitoring period and a threshold in OKB.</li><li>Start the monitor. The server worker can continue checking the address after you close the tab.</li><li>Return in the same browser profile. Use <strong>Alerts only</strong> to review transfers that triggered your threshold.</li><li>Request an AI summary if available. You can also stop the monitor early.</li></ol>
+<h3>Coverage and limitations</h3>
+<div class="scroll"><table><tr><th> Covered </th><th> Outside current coverage </th></tr><tr><td> Successful outgoing top-level native OKB transfers with a destination </td><td> ERC-20 transfers, internal transfers and contract creation </td></tr><tr><td> In-app threshold alerts </td><td> Push notifications and email delivery </td></tr><tr><td> Observations during the monitoring period </td><td> A complete historical ledger of the wallet </td></tr></table></div>
+<p>The worker checks blocks behind the network tip. RPC outages, missed checks and busy wallets can cause gaps. Check the last processed block before interpreting an empty activity history.</p>
+<p>The browser stores a private workspace token locally. Anyone with the token can access that workspace. Clearing site data can disconnect you from the monitors. The worker removes expired monitor data on a scheduled check seven days after expiry.</p></section>
+<section id="verification"><h2>How verification works</h2><p>Block Reader uses <strong>SLH-DSA-SHA2-128s</strong> signatures for its permission journal. The journal includes a public key and an ordered sequence of signed events. Each event is linked to the history that came before it.</p>
+<div class="scroll"><table><tr><th> Event </th><th> Meaning </th></tr><tr><td> <code>register</code> </td><td> Establishes the agent name for the session. </td></tr><tr><td> <code>grant</code> </td><td> Records the authorized task and duration. </td></tr><tr><td> <code>revoke</code> </td><td> Records early withdrawal of the grant. </td></tr></table></div>
+<p>The verifier checks signatures, event order and the permitted contents of each event. A passing result establishes consistency with the key in the file. To associate the record with a particular session, compare it with a trusted copy of the public key and latest journal head.</p>
+<p>The signatures cover permission events. They do not prove that a model ran, establish the current state of an older export or certify the token contract.</p>
+<h3>Verify from the command line</h3>
+<p>With Node.js 24, Git and npm installed, run the following commands.</p>
+<pre>git clone https://github.com/ralphxagents/ralphx.git
+cd ralphx
+npm ci
+node check.mjs /path/to/record.json</pre>
+<p>Replace the last argument with your exported file path. After installation the default check runs locally. A successful check prints the public key, journal head, status and expiry. A grant can have expired even if the last signed event is still a grant.</p>
+<p>For the optional read-only RPC check, see the <a href="https://github.com/ralphxagents/ralphx#verify-an-exported-journal">core verification guide</a>.</p></section>
+<section id="architecture"><h2>Architecture</h2><div class="scroll"><table><tr><th> Component </th><th> Where it runs </th><th> Responsibility </th></tr><tr><td> Web interface </td><td> Browser </td><td> Displays public network samples and manages the Block Reader session. </td></tr><tr><td> Journal verifier </td><td> Browser or Node.js </td><td> Checks the signed events in an export. </td></tr><tr><td> Gateway </td><td> Server </td><td> Checks analysis requests, applies usage limits and requests model summaries. </td></tr><tr><td> Monitor worker </td><td> Server </td><td> Checks public addresses and stores observations for Wallet Watch. </td></tr></table></div>
+<p>The public network feed operates separately from a timed Block Reader grant. Revoking a grant stops the associated reader. To stop a Wallet Watch monitor, use the controls in Agent Desk.</p></section>
+<section id="troubleshooting"><h2>Troubleshooting</h2><div class="scroll"><table><tr><th> Question </th><th> What to check </th></tr><tr><td> Why did my Block Reader session disappear? </td><td> The signing key lives in the tab. Start a new session and keep any previous exports. </td></tr><tr><td> Why is an old record still valid? </td><td> Its signatures can still be valid. Check the last event and expiry against the latest trusted record. </td></tr><tr><td> Why is my monitor missing? </td><td> Return to the browser profile used to create it and check whether site data was cleared. </td></tr><tr><td> Why is analysis unavailable? </td><td> Check the grant, shared quota and gateway availability. </td></tr><tr><td> Why does the network chart still update after revocation? </td><td> Public network sampling is independent of Block Reader permissions. </td></tr></table></div></section>
+<section id="roadmap"><h2>Development roadmap</h2><p>The following are research and development directions. The current alpha enforces reader permissions in the application.</p>
+<ul><li><strong>Onchain permits</strong> — Explore usage limits and revocation through a separate <a href="https://github.com/ralphxagents/contracts">contract simulation</a>.</li><li><strong>Multi-agent coordination</strong> — Investigate how a wallet monitor could hand an observation to a block reader and a summary agent.</li><li><strong>Programmable policies</strong> — Explore combining a time limit with a maximum number of requests.</li></ul></section>
+<section id="resources"><h2>Developer resources</h2><ul><li><a href="https://github.com/ralphxagents/ralphx">Core</a> — Journal encoding, verification examples and local workspace setup.</li><li><a href="https://github.com/ralphxagents/app">App</a> — Public website, Agent Desk and standalone dashboard.</li><li><a href="https://github.com/ralphxagents/gateway">Gateway</a> — API routes, background worker and deployment instructions.</li><li><a href="https://github.com/ralphxagents/contracts">Contracts</a> — Experimental permit simulations with a separate signing format.</li></ul>
+<p>For documentation corrections, <a href="https://github.com/ralphxagents/docs/issues">open an issue</a>. Include the section title and the behavior you observed. Remove credentials, workspace tokens and private configuration from screenshots.</p></section>
+</article></main>
+<script>
+const sections=[...document.querySelectorAll('section')],nav=document.querySelector('nav'),menu=document.querySelector('select'),search=document.querySelector('input'),statusLine=document.querySelector('[role=status]')
+for(const table of document.querySelectorAll('table')){
+ const labels=Array.from(table.rows[0].cells,c=>c.textContent)
+ table.querySelectorAll('td').forEach(c=>c.dataset.label=labels[c.cellIndex])
+}
+function filter(){
+ const q=search.value.trim().toLowerCase()
+ nav.replaceChildren();menu.replaceChildren(new Option('Jump to section',''))
+ for(const s of sections){
+ const title=s.querySelector('small,h2').textContent
+ s.hidden=!s.textContent.toLowerCase().includes(q)
+ if(s.hidden)continue
+ const a=document.createElement('a');a.href='#'+s.id;a.textContent=title;nav.append(a);menu.add(new Option(title,s.id))
+ }
+ statusLine.hidden=!!nav.children.length
+ highlight()
+}
+function highlight(){
+ const active=sections.filter(s=>!s.hidden&&s.getBoundingClientRect().top<=145).pop()
+ for(const a of nav.children)a.classList.toggle('active',a.hash==='#'+active?.id)
+}
+menu.onchange=()=>{if(menu.value)location.hash=menu.value}
+search.oninput=()=>{filter();scrollTo(0,0)}
+search.onkeydown=e=>{if(e.key==='Enter'&&nav.firstChild)nav.firstChild.click()}
+addEventListener('scroll',highlight,{passive:true});filter()
+</script></body></html>

@@ -570,6 +570,7 @@ export default function SwitchboardFolioTemplate({
           </a>
           <nav className="sb-nav sb-in" aria-label="Sections" data-quiet style={{ "--d": "0.2s" } as React.CSSProperties}>
             <a href="/app/">Open app</a>
+          <a href="/docs/">Docs</a>
             <a href="#process">Roadmap</a>
             <a className="rx-x" href={social} aria-label="RalphX on X"><XMark /></a>
           </nav>
@@ -660,6 +661,7 @@ export default function SwitchboardFolioTemplate({
         <span className="sb-meta">© 2026 {name}</span>
         <nav className="sb-foot-nav sb-meta" aria-label="Footer">
           <a href="#work">Try it</a>
+          <a href="/docs/">Docs</a>
           <a href="#process">Roadmap</a>
           <a className="rx-x-foot" href={social}><XMark />@RalphXagents</a>
           <a href="#top">Back to top</a>
