@@ -10,7 +10,7 @@ import {Permissions, Verify} from "../../Permissions"
 export type SwitchboardFolioTemplateProps = {
   /** Minimum height of the hero. A definite length, never a percentage. */
   height?: string
-  /** The word the board spells, in the letters the board knows (R A L P H X). */
+  /** The word the board spells, in the characters the board knows ($ R A L P H X). */
   word?: string
   name?: string
   /** Stylesheet for the three web fonts. Pass "" to use the system fallbacks. */
@@ -49,6 +49,7 @@ export const FLIP = 0.34
 
 /** Hand-drawn letters, 7 switches wide and 11 tall, two-switch strokes. */
 export const GLYPHS: Record<string, string[]> = {
+  "$": ["...#...",".#####.","#######","##.#...","######.",".#####.","...#.##","...#.##","#######",".#####.","...#..."],
   L: [...Array(9).fill("##....."),"#######","#######"],
   P: ["######.","#######","##...##","##...##","#######","######.",...Array(5).fill("##.....")],
   X: ["##...##","##...##",".##.##.",".##.##.","..###..","..###..","..###..",".##.##.",".##.##.","##...##","##...##"],
@@ -465,7 +466,7 @@ const STEPS_COPY = [
 
 export default function SwitchboardFolioTemplate({
   height = "100svh",
-  word = "RALPHX",
+  word = "$RALPH",
   name = "RalphX",
   fontHref = FONT_HREF,
   className,

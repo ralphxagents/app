@@ -6,7 +6,7 @@ import './story.css'
 import {MapView} from './MapView'
 export function Story(){
  return <>
-  <section className="rx-intro" data-sb-reveal><span className="sb-meta">RALPHX / X LAYER</span><h2>A task takes a minute.<br/><em>Why leave access open?</em></h2></section>
+  <section className="rx-intro" data-sb-reveal><span className="sb-meta">$RALPH / X LAYER</span><h2>A task takes a minute.<br/><em>Why leave access open?</em></h2></section>
   <City/>
   <MapView/>
  </>
