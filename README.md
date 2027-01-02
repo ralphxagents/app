@@ -1,6 +1,6 @@
 # RalphX dashboard
 
-**Ticker** · `$RALPHX`
+**Ticker** · `$RALPHA`
 
 [Live website](https://ralphxagents.com/) · [Agent Desk](https://ralphxagents.com/app/) · [Verify JSON](https://ralphxagents.com/#verify) · [Core verifier](https://github.com/ralphxagents/ralphx) · [Gateway](https://github.com/ralphxagents/gateway)
 
