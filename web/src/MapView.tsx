@@ -43,9 +43,9 @@ export function MapView(){
  const page=Math.floor(index/400)*400
  const status=paused?'Paused':error?'Retrying':!frame?'Connecting':Math.abs(now-frame.time)>60000?'Delayed':'Live'
  function inspect(i:number){select(i);pause(true)}
- return <section ref={host} className="txmap" aria-label="X Layer transaction map">
+ return <section ref={host} className="txmap" aria-label="Chain 196 transaction map">
   <div className="txinfo">
-   <div className="txline"><span>{status} / X Layer</span><button disabled={!frame} onClick={()=>{select(0);pause(!paused)}}>{paused?'Resume':'Pause'}</button></div>
+   <div className="txline"><span>{status} / Chain 196</span><button disabled={!frame} onClick={()=>{select(0);pause(!paused)}}>{paused?'Resume':'Pause'}</button></div>
    <h2>Transaction map</h2>
    <div className="txline"><span>{frame?'#'+frame.height:'Waiting for block'}</span><span>{frame&&new Date(frame.time).toISOString().slice(11,19)+' UTC'}</span></div>
    <dl>{[['Transactions',frame?.ids.length],['Block size',frame&&(frame.bytes/1024).toFixed(1)+' KiB'],['Gas per transaction',frame&&ids.length?Math.round(frame.gas/ids.length).toLocaleString('en-US'):undefined],['Gas price',frame?.price===undefined?undefined:Number((frame.price/1e9).toFixed(9))+' Gwei']].map(([label,value])=><div key={label}><dt>{label}</dt><dd key={value}>{value??'—'}</dd></div>)}</dl>

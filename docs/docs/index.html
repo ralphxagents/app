@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RalphX Docs — Agents on X Layer</title>
+<title>RalphX Docs — Agents · Base</title>
 <meta name="description" content="Start a Block Reader session, monitor outgoing OKB transfers, and verify signed permission records with RalphX.">
 <link rel="icon" href="/mark.svg">
 <meta name="twitter:card" content="summary_large_image">
@@ -13,8 +13,8 @@
 <meta property="og:image:height" content="836">
 <meta property="og:title" content="RalphX Documentation">
 <meta name="twitter:title" content="RalphX Documentation">
-<meta property="og:description" content="Explore agent permissions, wallet monitoring and post-quantum verification on X Layer.">
-<meta name="twitter:description" content="Explore agent permissions, wallet monitoring and post-quantum verification on X Layer.">
+<meta property="og:description" content="Explore agent permissions, wallet monitoring and post-quantum verification · Base.">
+<meta name="twitter:description" content="Explore agent permissions, wallet monitoring and post-quantum verification · Base.">
 <meta property="og:image" content="https://ralphxagents.com/docs/ralph-docs.jpg">
 <meta name="twitter:image" content="https://ralphxagents.com/docs/ralph-docs.jpg">
 <meta property="og:image:alt" content="RalphX Documentation with an oversized olive RalphX logo">
@@ -26,11 +26,11 @@
 <header><div><a href="/"><img src="/mark.svg" alt="">RalphX <span>Docs</span></a><a href="https://github.com/ralphxagents/docs">GitHub</a><a href="/app/">Open app ↗</a></div></header>
 <main><aside><input type="search" placeholder="Search docs" aria-label="Search docs"><select aria-label="Jump to section"></select><nav aria-label="Contents"></nav></aside>
 <article><h1>Documentation</h1>
-<p><strong>Ticker · $RALPHA</strong></p>
-<p>Read X Layer blocks, watch outgoing wallet transfers and verify signed permission records. You can get started with public data, without connecting a wallet.</p>
+<p><strong>Ticker · $RALPHX</strong></p>
+<p>Read blocks, watch outgoing wallet transfers and verify signed permission records. You can get started with public data, without connecting a wallet.</p>
 
 <p role="status" hidden>No matching sections. Try “wallet” or “verify”.</p>
-<section id="start"><h2>Start here</h2><p>RalphX helps you inspect X Layer blocks, watch outgoing wallet activity and check the history of permissions you granted to a Block Reader. You can use these tools with public data. No wallet connection or private key is required.</p>
+<section id="start"><h2>Start here</h2><p>RalphX helps you inspect blocks, watch outgoing wallet activity and check the history of permissions you granted to a Block Reader. You can use these tools with public data. No wallet connection or private key is required.</p>
 <div class="scroll"><table><tr><th> I want to… </th><th> Open </th><th> What to look for </th></tr><tr><td> Inspect an individual transaction </td><td> <a href="https://ralphxagents.com/">Transaction Map</a> </td><td> Select a dot to pause the feed and see its transaction hash. </td></tr><tr><td> Compare recent blocks </td><td> <a href="https://ralphxagents.com/#work">Network Pulse</a> </td><td> Switch between transaction counts and gas utilization. </td></tr><tr><td> Run a timed reading session </td><td> <a href="https://ralphxagents.com/#work">Block Reader</a> </td><td> Choose a duration, grant access and revoke it early. </td></tr><tr><td> Monitor a public address </td><td> <a href="https://ralphxagents.com/app/">Wallet Watch</a> </td><td> Review outgoing OKB transfers and filter alerts. </td></tr><tr><td> Check a signed export </td><td> <a href="https://ralphxagents.com/#verify">Record Verifier</a> </td><td> Select the exported JSON and inspect the last signed event. </td></tr></table></div></section>
 <section id="block-reader"><h2>Your first Block Reader session</h2><ol><li>Open Block Reader and register an agent. The browser creates a temporary signing key in the current tab.</li><li>Choose <strong>1 minute</strong> and grant access. While the grant is active, the reader checks for a new block every three seconds.</li><li>Export the permission history. Keep this first file for comparison.</li><li>Revoke the grant before the minute ends, then export a second file.</li><li>Open Record Verifier and check each file separately. Compare the number of events and the last recorded action.</li></ol>
 <p>Both files can pass verification. The first captures the grant. The second also captures the revocation. The earlier file remains a valid historical record, so always check which export you are reviewing.</p>
@@ -42,7 +42,7 @@
 <p>During an eligible session, request a short explanation of a recent block. The gateway checks the signed permission history and request authorization, then retrieves public block data. The model receives block statistics. The returned height identifies the block used for the report.</p>
 <p>The network may advance while the report is generated. Compare the report with the same block height. Requests are subject to shared limits, and a failed attempt can still consume quota.</p></section>
 <section id="wallet-watch"><h2>Wallet Watch</h2><p>Open <a href="https://ralphxagents.com/app/">Agent Desk</a> in the browser profile you plan to use later.</p>
-<ol><li>Enter a public X Layer wallet address.</li><li>Choose a monitoring period and a threshold in OKB.</li><li>Start the monitor. The server worker can continue checking the address after you close the tab.</li><li>Return in the same browser profile. Use <strong>Alerts only</strong> to review transfers that triggered your threshold.</li><li>Request an AI summary if available. You can also stop the monitor early.</li></ol>
+<ol><li>Enter a public chain 196 wallet address.</li><li>Choose a monitoring period and a threshold in OKB.</li><li>Start the monitor. The server worker can continue checking the address after you close the tab.</li><li>Return in the same browser profile. Use <strong>Alerts only</strong> to review transfers that triggered your threshold.</li><li>Request an AI summary if available. You can also stop the monitor early.</li></ol>
 <h3>Coverage and limitations</h3>
 <div class="scroll"><table><tr><th> Covered </th><th> Outside current coverage </th></tr><tr><td> Successful outgoing top-level native OKB transfers with a destination </td><td> ERC-20 transfers, internal transfers and contract creation </td></tr><tr><td> In-app threshold alerts </td><td> Push notifications and email delivery </td></tr><tr><td> Observations during the monitoring period </td><td> A complete historical ledger of the wallet </td></tr></table></div>
 <p>The worker checks blocks behind the network tip. RPC outages, missed checks and busy wallets can cause gaps. Check the last processed block before interpreting an empty activity history.</p>

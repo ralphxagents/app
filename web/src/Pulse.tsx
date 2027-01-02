@@ -68,8 +68,8 @@ export function Pulse(){
  const max=Math.max(1,...samples.map(x=>x[mode]))*1.12
  const stale=last&&Math.abs(now-last.ts)>60000
  const status=paused?'Paused':issue?'Retrying':!last?'Connecting':stale?'Delayed':'Live'
- return <section className="pulse" ref={root} aria-label="X Layer live statistics">
-  <div className="prow"><div className="pstatus"><i className={status==='Live'?'lit':''}/>{status}　/　X Layer</div>
+ return <section className="pulse" ref={root} aria-label="Chain 196 live statistics">
+  <div className="prow"><div className="pstatus"><i className={status==='Live'?'lit':''}/>{status}　/　Chain 196</div>
   <button onClick={()=>pause(!paused)}>{paused?'Resume':'Pause'} feed</button></div>
   <div className="pmetrics">
    <div>Latest block<Digits text={last?'#'+last.n:'—'}/></div>
@@ -83,7 +83,7 @@ export function Pulse(){
     <div className="pbars" onMouseLeave={()=>select(undefined)}>
      {samples.map(b=><button key={b.hash} aria-label={'Block '+b.n} aria-pressed={b===current} onClick={()=>select(b.n)} onFocus={()=>select(b.n)} onMouseEnter={()=>select(b.n)} style={{height:Math.max(2,b[mode]*100/max)+'%'}}/>)}
     </div>
-    <div className="prow">{current?<><button onClick={()=>select(undefined)}>#{current.n}　{current.tx} tx　{current.gas.toFixed(2)}%</button><small>{new Date(current.ts).toISOString().slice(11,19)} UTC</small></>:<span>Waiting for X Layer</span>}</div>
+    <div className="prow">{current?<><button onClick={()=>select(undefined)}>#{current.n}　{current.tx} tx　{current.gas.toFixed(2)}%</button><small>{new Date(current.ts).toISOString().slice(11,19)} UTC</small></>:<span>Waiting for Chain 196</span>}</div>
    </div>
    <div className="phashes"><div className="prow">Transaction hashes<small>{current?'#'+current.n:''}</small></div>
     <div key={current?.hash} className="pstream">{current?.ids.slice(0,5).map((h,i)=><div key={h} title={h} style={{animationDelay:i*80+'ms'}}><i/> {h.slice(0,12)}…{h.slice(-8)}</div>)}</div>

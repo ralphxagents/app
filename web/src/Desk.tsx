@@ -75,9 +75,9 @@ export default function Desk(){
  }
  const active=a&&!a.stopped&&a.expires>Date.now()
  return <div className="desk" data-working={!!busy}>
-  <header><a href="/"><img src="/mark.svg" alt=""/>RalphX</a><span>Agent desk · $RALPHA</span><a href="/#work">Block Reader</a></header>
+  <header><a href="/"><img src="/mark.svg" alt=""/>RalphX</a><span>Agent desk · $RALPHX</span><a href="/#work">Block Reader</a></header>
   <main>
-   <div className="drow"><h1>Wallet watch</h1><small>X LAYER　/　196</small></div>
+   <div className="drow"><h1>Wallet watch</h1><small>CHAIN　/　196</small></div>
    <div className="dgrid">
     <form onSubmit={e=>{e.preventDefault();if(valid&&data?.online&&!busy)void run('create',{...form,address})}}>
      <h2>Build an agent</h2>

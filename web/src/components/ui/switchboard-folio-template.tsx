@@ -461,12 +461,12 @@ function XMark() {
 }
 
 const STEPS_COPY = [
-  ["Onchain permits", "Planned: set usage limits and revoke agent access through a smart contract on X Layer."],
+  ["Onchain permits", "Planned: set usage limits and revoke agent access through a smart contract on Base."],
 ]
 
 export default function SwitchboardFolioTemplate({
   height = "100svh",
-  word = "$RALPHA",
+  word = "$RALPHX",
   name = "RalphX",
   fontHref = FONT_HREF,
   className,
@@ -587,7 +587,7 @@ export default function SwitchboardFolioTemplate({
           </h1>
           <div className="sb-side" data-quiet>
             <p className="sb-lede sb-in" style={{ "--d": "1.3s" } as React.CSSProperties}>
-              Give an agent temporary access to live X Layer blocks. Revoke it at any time.
+              Give an agent temporary access to live blocks. Revoke it at any time.
             </p>
             <a className="sb-cta sb-in" href="#work" style={{ "--d": "1.5s" } as React.CSSProperties}>
               Try RalphX
@@ -603,7 +603,7 @@ export default function SwitchboardFolioTemplate({
           <article className="sb-project" data-sb-reveal>
             <div className="sb-ptext">
               <h2 className="sb-h2">AI Block Reader</h2>
-              <p className="sb-body">Give the agent temporary access, then ask for a summary of the latest X Layer block.</p>
+              <p className="sb-body">Give the agent temporary access, then ask for a summary of the latest block.</p>
               <p className="sb-meta sb-credit">01 / Local alpha</p>
             </div>
             <Permissions />

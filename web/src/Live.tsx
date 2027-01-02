@@ -105,7 +105,7 @@ export function HeightTape({paused,toggle}:{paused:boolean,toggle:()=>void}){
   return ()=>{closed=true;clearTimeout(timer);active?.abort();document.removeEventListener('visibilitychange',refresh)}
  },[visible,paused])
  return <div className="rx-tape" data-quiet>
-  <span>X LAYER</span><b key={height}>{height?'#'+height:'MAINNET'}</b>
+  <span>CHAIN 196</span><b key={height}>{height?'#'+height:'MAINNET'}</b>
   <div aria-hidden="true">{Array.from({length:72},(_,i)=><i key={i} style={{animationDelay:-i*.065+'s'}}/>)}</div>
   <button aria-label={paused?'Resume motion':'Pause motion'} onClick={toggle}>{paused?'▶':'Ⅱ'}</button>
  </div>

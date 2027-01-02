@@ -6,7 +6,7 @@ import './story.css'
 import {MapView} from './MapView'
 export function Story(){
  return <>
-  <section className="rx-intro" data-sb-reveal><span className="sb-meta">$RALPHA / X LAYER</span><h2>A task takes a minute.<br/><em>Why leave access open?</em></h2></section>
+  <section className="rx-intro" data-sb-reveal><span className="sb-meta">$RALPHX / BASE</span><h2>A task takes a minute.<br/><em>Why leave access open?</em></h2></section>
   <City/>
   <MapView/>
  </>
@@ -30,7 +30,7 @@ export function Explore(){
    </article>)}</div>
   </section>
   <section className="rx-chain">
-   <div className="sb-meta">X LAYER / BLOCK READER</div>
+   <div className="sb-meta">BASE / BLOCK READER</div>
    <BlockView large/>
   </section>
   <section className="rx-dev" data-sb-reveal>
@@ -41,7 +41,7 @@ export function Explore(){
 }
 const questions=[
  ['Do I need a wallet?','No. The browser signs permission events locally. No wallet connection or gas payment is required.'],
- ['Is the block live?','With an active grant, your browser checks the X Layer RPC every three seconds. This controls the reader in this tab only. Block data is public.'],
+ ['Is the block live?','With an active grant, your browser checks the RPC for chain 196 every three seconds. This controls the reader in this tab only. Block data is public.'],
  ['What happens when I refresh?','The temporary key and session history disappear. Export the JSON first if you want to verify it later.'],
  ['What does a valid signature prove?','The signed events match the public key in the file. A valid export may be outdated. It cannot prove the agent ran or that access is still active.']
 ]
