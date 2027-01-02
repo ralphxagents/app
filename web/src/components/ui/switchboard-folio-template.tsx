@@ -466,7 +466,7 @@ const STEPS_COPY = [
 
 export default function SwitchboardFolioTemplate({
   height = "100svh",
-  word = "$RALPH",
+  word = "RalphX",
   name = "RalphX",
   fontHref = FONT_HREF,
   className,

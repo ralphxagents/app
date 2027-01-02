@@ -1,9 +1,5 @@
 # RalphX dashboard
 
-**Ticker** · `$RALPH`
-
-**X Layer contract** · `0x68e66274412b88eaab2aa394f2b7f9562b2aaf1c`
-
 [Live website](https://ralphxagents.com/) · [Agent Desk](https://ralphxagents.com/app/) · [Verify JSON](https://ralphxagents.com/#verify) · [Core verifier](https://github.com/ralphxagents/ralphx) · [Gateway](https://github.com/ralphxagents/gateway)
 
 RalphX gives you a live view of X Layer activity and tools for monitoring public addresses. This repository contains two builds. Choose the one that matches what you want to test.
